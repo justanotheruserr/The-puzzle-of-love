@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Ummey, Forever &amp; Always</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient stardust & warm candlelit embers -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- Full-viewport particle canvas for letter atomize / spawn sparkles / petals -->
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <main>
+    <!-- SECTION 1: THE LIVING LOVE LETTER -->
+    <section class="hero-section" id="letterSection" aria-label="A letter for Ummey">
+      <div class="ambient-glow glow-top" aria-hidden="true"></div>
+      <div class="ambient-glow glow-side" aria-hidden="true"></div>
+
+      <header class="hero-header reveal">
+        <p class="eyebrow">For Ummey</p>
+        <h1 class="hero-title">Words That Find Their Way to <em>You</em></h1>
+        <div class="ornament" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+          <span></span>
+        </div>
+      </header>
+
+      <div class="letter-frame reveal">
+        <div
+          class="letter-card"
+          id="letterCard"
+          role="button"
+          tabindex="0"
+          aria-live="polite"
+          aria-label="Romantic letter. Click or press Enter to rearrange the letters into a second love note."
+        >
+          <!-- Delicate corner accents -->
+          <span class="corner tl" aria-hidden="true"></span>
+          <span class="corner tr" aria-hidden="true"></span>
+          <span class="corner bl" aria-hidden="true"></span>
+          <span class="corner br" aria-hidden="true"></span>
+
+          <div class="letter-stage" id="letterStage">
+            <!-- Rendered visible letters live here -->
+            <div class="letter-content" id="letterContent"></div>
+            <!-- Hidden measurement layer for target passage layout -->
+            <div class="letter-measure" id="letterMeasure" aria-hidden="true"></div>
+            <!-- Active flying letters overlay during morph -->
+            <div class="letter-flight" id="letterFlight" aria-hidden="true"></div>
+          </div>
+
+          <div class="letter-footer">
+            <span class="letter-signature" id="letterSignature">Yours, always</span>
+            <span class="letter-hint" id="letterHint">
+              <span class="hint-dot" aria-hidden="true"></span>
+              Tap the letter to watch every word rearrange
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#proposalSection" class="scroll-cue" aria-label="Scroll down to the next section">
+        <span>Scroll down, I have a question for you</span>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- SECTION 2: THE RING PROPOSAL BOX -->
+    <section class="proposal-section" id="proposalSection" aria-label="Ring proposal">
+      <div class="spotlight" aria-hidden="true"></div>
+      <div class="proposal-inner reveal">
+        <p class="eyebrow">One Question</p>
+        <h2 class="proposal-question" id="proposalQuestion">Do you love me?</h2>
+
+        <!-- 3D Ring Box Stage -->
+        <div class="ring-stage" id="ringStage">
+          <div class="box-floor-shadow" id="boxShadow" aria-hidden="true"></div>
+
+          <!-- Vaporize wrapper applies sweeping mask dissolve -->
+          <div class="ring-box-vaporize" id="ringBoxVaporize">
+            <div class="ring-box-float" id="ringBoxFloat">
+              <div class="ring-box" id="ringBox" data-state="closed">
+                <!-- Back interior light burst when open -->
+                <div class="box-light-rays" aria-hidden="true"></div>
+
+                <!-- Lower Velvet Box Body -->
+                <div class="box-base">
+                  <div class="base-exterior-front">
+                    <div class="gold-trim-line"></div>
+                    <div class="clasp-bottom" aria-hidden="true"></div>
+                  </div>
+                  <div class="base-exterior-left" aria-hidden="true"></div>
+                  <div class="base-exterior-right" aria-hidden="true"></div>
+                  <div class="base-exterior-back" aria-hidden="true"></div>
+
+                  <!-- Velvet inner lip & satin cushion -->
+                  <div class="box-interior">
+                    <div class="interior-rim"></div>
+                    <div class="ring-cushion">
+                      <div class="cushion-fold left"></div>
+                      <div class="cushion-fold right"></div>
+                      <div class="ring-slot"></div>
+                    </div>
+
+                    <!-- Solitaire Diamond Ring -->
+                    <div class="ring-wrapper" id="ringWrapper">
+                      <svg
+                        class="diamond-ring-svg"
+                        viewBox="0 0 220 230"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        role="img"
+                        aria-label="A sparkling solitaire diamond ring"
+                      >
+                        <defs>
+                          <linearGradient id="bandOuter" x1="40" y1="100" x2="180" y2="210" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#fffdf9" />
+                            <stop offset="22%" stop-color="#d7d2cf" />
+                            <stop offset="48%" stop-color="#ffffff" />
+                            <stop offset="72%" stop-color="#b9b0ac" />
+                            <stop offset="100%" stop-color="#f7efe8" />
+                          </linearGradient>
+                          <linearGradient id="bandInner" x1="65" y1="120" x2="155" y2="195" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#8b7d79" />
+                            <stop offset="35%" stop-color="#dfd7d3" />
+                            <stop offset="68%" stop-color="#7c6e6a" />
+                            <stop offset="100%" stop-color="#cbbeba" />
+                          </linearGradient>
+                          <linearGradient id="prongGold" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#ffffff" />
+                            <stop offset="50%" stop-color="#e5dbd5" />
+                            <stop offset="100%" stop-color="#9e928d" />
+                          </linearGradient>
+                          <linearGradient id="diamondTop" x1="80" y1="22" x2="140" y2="75" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#ffffff" />
+                            <stop offset="32%" stop-color="#e4f4ff" />
+                            <stop offset="68%" stop-color="#fff6fa" />
+                            <stop offset="100%" stop-color="#cce8ff" />
+                          </linearGradient>
+                          <linearGradient id="diamondPav" x1="75" y1="55" x2="145" y2="108" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#b9dcff" />
+                            <stop offset="28%" stop-color="#ffffff" />
+                            <stop offset="55%" stop-color="#f9d8eb" />
+                            <stop offset="80%" stop-color="#d5efff" />
+                            <stop offset="100%" stop-color="#ffffff" />
+                          </linearGradient>
+                          <radialGradient id="gemAura" cx="50%" cy="45%" r="55%">
+                            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+                            <stop offset="40%" stop-color="#ffe7c7" stop-opacity="0.4" />
+                            <stop offset="100%" stop-color="#ffe7c7" stop-opacity="0" />
+                          </radialGradient>
+                          <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+                            <feGaussianBlur stdDeviation="4" result="blur" />
+                            <feMerge>
+                              <feMergeNode in="blur" />
+                              <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                          </filter>
+                        </defs>
+
+                        <!-- Aura halo behind diamond -->
+                        <circle cx="110" cy="60" r="56" fill="url(#gemAura)" class="gem-aura" />
+
+                        <!-- Ring Band (3D elliptical perspective) -->
+                        <path
+                          d="M52 156C52 121 78 96 110 96C142 96 168 121 168 156C168 190 142 214 110 214C78 214 52 190 52 156Z"
+                          stroke="url(#bandOuter)"
+                          stroke-width="19"
+                        />
+                        <!-- Inner shadow bevel -->
+                        <path
+                          d="M59 156C59 125 82 103 110 103C138 103 161 125 161 156C161 185 138 207 110 207C82 207 59 185 59 156Z"
+                          stroke="url(#bandInner)"
+                          stroke-width="5"
+                        />
+                        <!-- Subtle highlight arc on band -->
+                        <path
+                          d="M66 190C80 205 97 211 116 210C138 209 155 196 162 178"
+                          stroke="#ffffff"
+                          stroke-opacity="0.7"
+                          stroke-width="2.2"
+                          stroke-linecap="round"
+                        />
+
+                        <!-- Side pavé diamonds on upper shoulders -->
+                        <g fill="#ffffff" fill-opacity="0.92">
+                          <circle cx="66" cy="122" r="2.6" />
+                          <circle cx="74" cy="113" r="2.8" />
+                          <circle cx="84" cy="106" r="2.8" />
+                          <circle cx="136" cy="106" r="2.8" />
+                          <circle cx="146" cy="113" r="2.8" />
+                          <circle cx="154" cy="122" r="2.6" />
+                        </g>
+
+                        <!-- Cathedral Gallery / Base Basket -->
+                        <path d="M88 102L96 86H124L132 102" stroke="url(#prongGold)" stroke-width="5" stroke-linejoin="round" />
+                        <path d="M91 96H129" stroke="#ffffff" stroke-width="2" stroke-opacity="0.8" />
+
+                        <!-- Back prongs -->
+                        <path d="M93 90L85 60" stroke="#cbc0bc" stroke-width="3.5" stroke-linecap="round" />
+                        <path d="M127 90L135 60" stroke="#cbc0bc" stroke-width="3.5" stroke-linecap="round" />
+
+                        <!-- Brilliant-Cut Diamond -->
+                        <g class="diamond-gem" filter="url(#softGlow)">
+                          <!-- Lower Pavilion Silhouette -->
+                          <polygon points="73,54 147,54 110,95" fill="url(#diamondPav)" stroke="#9ab4cc" stroke-width="0.9" stroke-linejoin="round" />
+                          <!-- Pavilion Internal Facets -->
+                          <polygon points="73,54 96,54 110,95" fill="#bfdfff" fill-opacity="0.88" />
+                          <polygon points="96,54 110,54 110,95" fill="#ffffff" fill-opacity="0.95" />
+                          <polygon points="110,54 124,54 110,95" fill="#f0c0dc" fill-opacity="0.82" />
+                          <polygon points="124,54 147,54 110,95" fill="#a8d1f5" fill-opacity="0.85" />
+                          <polygon points="84,65 110,95 100,66" fill="#ffffff" fill-opacity="0.7" />
+                          <polygon points="136,65 110,95 120,66" fill="#ffe6f4" fill-opacity="0.75" />
+
+                          <!-- Crown & Table Silhouette -->
+                          <polygon points="73,54 88,33 132,33 147,54" fill="url(#diamondTop)" />
+                          <!-- Crown Facets -->
+                          <polygon points="73,54 88,33 96,54" fill="#d7ecff" />
+                          <polygon points="88,33 102,42 96,54" fill="#ffffff" />
+                          <polygon points="88,33 132,33 118,42 102,42" fill="#e9f4ff" />
+                          <polygon points="102,42 118,42 124,54 96,54" fill="#ffffff" fill-opacity="0.98" />
+                          <polygon points="132,33 118,42 124,54" fill="#d3e8fc" />
+                          <polygon points="132,33 147,54 124,54" fill="#f8d8e9" fill-opacity="0.92" />
+                          <!-- Crisp facet highlights -->
+                          <polyline points="73,54 88,33 132,33 147,54 110,95 73,54" stroke="#8aa6c1" stroke-width="0.95" stroke-linejoin="round" fill="none" />
+                          <line x1="88" y1="33" x2="96" y2="54" stroke="#9fbcd6" stroke-width="0.8" />
+                          <line x1="132" y1="33" x2="124" y2="54" stroke="#d9b2c6" stroke-width="0.8" />
+                          <line x1="102" y1="42" x2="118" y2="42" stroke="#b6cde2" stroke-width="0.75" />
+                          <line x1="73" y1="54" x2="147" y2="54" stroke="#ffffff" stroke-width="1.15" />
+                        </g>
+
+                        <!-- Front Prongs holding the diamond -->
+                        <path d="M97 91L88 53" stroke="url(#prongGold)" stroke-width="4" stroke-linecap="round" />
+                        <path d="M123 91L132 53" stroke="url(#prongGold)" stroke-width="4" stroke-linecap="round" />
+                        <circle cx="88" cy="52" r="2.7" fill="#ffffff" />
+                        <circle cx="132" cy="52" r="2.7" fill="#ffffff" />
+                        <circle cx="76" cy="54" r="2.2" fill="#fffdf9" />
+                        <circle cx="144" cy="54" r="2.2" fill="#fffdf9" />
+
+                        <!-- Animated Star Glints -->
+                        <g class="sparkle sparkle-1" transform="translate(86 35)">
+                          <path d="M0 -14L2.5 -2.5L14 0L2.5 2.5L0 14L-2.5 2.5L-14 0L-2.5 -2.5Z" fill="#ffffff" />
+                        </g>
+                        <g class="sparkle sparkle-2" transform="translate(139 46)">
+                          <path d="M0 -11L2 -2L11 0L2 2L0 11L-2 2L-11 0L-2 -2Z" fill="#fff3d6" />
+                        </g>
+                        <g class="sparkle sparkle-3" transform="translate(110 24)">
+                          <path d="M0 -8L1.5 -1.5L8 0L1.5 1.5L0 8L-1.5 1.5L-8 0L-1.5 -1.5Z" fill="#e6f5ff" />
+                        </g>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Hinged Top Velvet Lid (CLOSED initially, flips open on YES) -->
+                <div class="box-lid" id="boxLid">
+                  <!-- Outer Top Face of Lid -->
+                  <div class="lid-face lid-top">
+                    <div class="lid-emboss" aria-hidden="true">
+                      <span class="lid-monogram">U</span>
+                      <span class="lid-sub">always</span>
+                    </div>
+                    <div class="lid-gold-border" aria-hidden="true"></div>
+                  </div>
+                  <!-- Front Skirt of Lid -->
+                  <div class="lid-face lid-front">
+                    <div class="gold-trim-line bottom"></div>
+                    <div class="clasp-top" aria-hidden="true"></div>
+                  </div>
+                  <!-- Side Skirts of Lid -->
+                  <div class="lid-face lid-left" aria-hidden="true"></div>
+                  <div class="lid-face lid-right" aria-hidden="true"></div>
+                  <!-- Inner Satin Lining (visible once opened) -->
+                  <div class="lid-inner-satin" aria-hidden="true">
+                    <div class="satin-sheen"></div>
+                    <p class="lid-note">Forever yours</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Post-vaporize quiet message (hidden initially) -->
+          <div class="vaporized-message" id="vaporizedMessage" aria-live="polite">
+            <p class="vaporized-title">It vanished into thin air.</p>
+            <p class="vaporized-sub">Good thing my heart doesn’t let go that easily.</p>
+            <button type="button" class="btn-restore" id="restoreBtn">Bring the box back</button>
+          </div>
+        </div>
+
+        <!-- Choice Buttons -->
+        <div class="choice-buttons" id="choiceButtons">
+          <button type="button" class="btn btn-yes" id="yesBtn">
+            <span class="btn-shimmer" aria-hidden="true"></span>
+            Yes
+          </button>
+          <button type="button" class="btn btn-no" id="noBtn">No</button>
+        </div>
+
+        <!-- Celebration Message (shown after YES) -->
+        <div class="yes-message" id="yesMessage" aria-live="polite">
+          <p class="yes-body">
+            Ummey, you make my whole world glow. Every heartbeat and every tomorrow belongs to you.
+          </p>
+          <button type="button" class="btn-replay" id="replayBtn">Close &amp; open again</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
